@@ -160,6 +160,11 @@ export const sponsorInformation = {
   ],
   copper: [
     {
+      name: "Aisler",
+      link: "https://aisler.net/en-US",
+      logo: "/images/sponsors/copper/aisler_logo.webp",
+    },
+    {
       name: "Balbino & Faustino",
       link: "https://www.balbino-faustino.pt/",
       logo: "/images/sponsors/copper/balbinoFaustino.webp",

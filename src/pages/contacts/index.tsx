@@ -5,7 +5,7 @@ import { ContactForm } from "@/src/components/contacts/ContactForm";
 
 export default function Contacts() {
   return (
-    <div className="relative min-h-screen overflow-y-auto z-10">
+    <div className="relative min-h-screen overflow-y-auto z-10 mb-[12vh] md:mb-[7vh] lg:mb-0">
       <SeoHead
         title="Contacts"
         description={`Get in touch with the TLMOTO team for partnerships, inquiries, or more information about our project, location, and activities.`}

@@ -5,6 +5,7 @@ import Image from "next/image";
 const ORG = {
   name: "Associação TLMoto",
   nif: "514743018",
+  cae: "94995",
   address: "Avenida Rovisco Pais, 1 1049-001\nLisboa, Portugal",
   country: "Portugal",
   contact: "218 419 556",
@@ -33,14 +34,21 @@ function ExternalLink({ href, children }: { href: string; children: ReactNode })
   );
 }
 
-const orgDetails: [string, ReactNode][] = [
-  ["Organization name", ORG.name],
-  ["Charity ID (NIF)", ORG.nif],
-  ["Registered address", <span className="whitespace-pre-line">{ORG.address}</span>],
-  ["Country", ORG.country],
-  ["Contact", ORG.contact],
-  ["Official team website", <ExternalLink href={TEAM_SITE}>{TEAM_SITE}</ExternalLink>],
-  ["Institutional domain", INSTITUTIONAL_DOMAIN],
+const orgDetails: { label: string; value: ReactNode }[] = [
+  { label: "Organization name", value: ORG.name },
+  { label: "Charity ID (NIF)", value: ORG.nif },
+  { label: "Economic Activity Code", value: ORG.cae },
+  {
+    label: "Registered address",
+    value: <span className="whitespace-pre-line">{ORG.address}</span>,
+  },
+  { label: "Country", value: ORG.country },
+  { label: "Contact", value: ORG.contact },
+  {
+    label: "Official team website",
+    value: <ExternalLink href={TEAM_SITE}>{TEAM_SITE}</ExternalLink>,
+  },
+  { label: "Institutional domain", value: INSTITUTIONAL_DOMAIN },
 ];
 
 export default function OrganizationPage() {
@@ -48,32 +56,37 @@ export default function OrganizationPage() {
     <>
       <MyDefaultPage>
         <div className="text-white w-full min-h-screen flex flex-col items-center">
-          <div className="w-[80%] max-w-[1000px] py-[17vh] flex flex-col gap-14 text-xl leading-relaxed text-justify">
+          <div className="w-[80%] py-[20vh] md:py-[17vh] flex flex-col gap-14 text-xl leading-relaxed text-justify">
             <h1 className="text-4xl leading-tight font-bold text-center">Associação TLMoto</h1>
 
             <Section title="Organization Details">
-              <dl className="grid grid-cols-1 sm:grid-cols-[max-content_1fr] gap-x-8 gap-y-2">
-                {orgDetails.map(([label, value]) => (
-                  <div key={label} className="contents">
-                    <dt className="font-bold">{label}</dt>
-                    <dd className="break-words">{value}</dd>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-left">
+                {orgDetails.map(({ label, value }) => (
+                  <div
+                    key={label}
+                    className="flex flex-col gap-1 p-4 rounded-xl bg-white/5 border border-white/10"
+                  >
+                    <span className="text-sm font-semibold text-gray-300 uppercase tracking-wider">
+                      {label}
+                    </span>
+                    <div className="text-base font-medium break-words">{value}</div>
                   </div>
                 ))}
-              </dl>
+              </div>
             </Section>
 
             <Section title="About">
               <p>
                 TLMoto is a student engineering project based at Instituto Superior Técnico
-                (University of Lisbon, Portugal). Founded in 2012, the team brings together students
-                from diverse academic backgrounds to design, build, and optimize high-performance
-                electric motorcycles in the international MotoStudent competition.
+                (University of Lisbon, Portugal). The team brings together students from diverse
+                academic backgrounds to design, build, and optimize high-performance electric
+                motorcycles in the international MotoStudent competition.
               </p>
               <p>
                 The project offers students the opportunity to apply their academic knowledge to a
                 complex engineering challenge, combining theoretical learning with practical design,
                 manufacturing, testing, and project management. It operates within an academic
-                environment that encourages technical development, collaboration, and innovation.
+                environment that encourages collaboration, and innovation.
               </p>
             </Section>
 
@@ -91,43 +104,44 @@ export default function OrganizationPage() {
                 development of electric racing motorcycles, promoting innovation and teamwork.
               </p>
               <p>
-                The project aims to bridge the gap between academic knowledge and real-world
-                engineering by involving students in the entire development process, from initial
-                concepts and computer-aided design to manufacturing, system integration, testing,
-                and competition. Through this work, students develop skills in teamwork, technical
-                responsibility, research, and problem-solving that they carry into their
-                professional careers. By focusing on electric vehicle technology, TLMoto also
-                promotes innovation and sustainable mobility.
+                By involving students in the entire development process, from initial concepts and
+                computer-aided design to manufacturing, system integration, and testing, TLMoto
+                bridges the gap between academic learning and real-world engineering. Members
+                develop technical expertise, problem-solving abilities, and teamwork skills while
+                contributing to advances in electric mobility.
               </p>
               <p>
-                Beginning with the TLM05e, TLMoto also associates each new prototype with a social
-                cause, reflecting its commitment to contribute beyond engineering and competition.
+                Beyond engineering and competition, TLMoto also seeks to raise awareness of social
+                causes through initiatives associated with its motorcycle prototypes.
               </p>
             </Section>
 
             <Section title="Our Journey">
               <p>
-                TLMoto was founded in 2012 with the goal of participating in MotoStudent, an
-                international university competition in which student teams design and develop
-                racing motorcycle prototypes.
+                TLMoto was established in 2012 as a student engineering project focused on
+                participating in MotoStudent. Its first prototype, the combustion-powered TLM01i,
+                competed in 2014. The team later transitioned to electric mobility, progressively
+                developing its expertise in battery technology, electronics, and vehicle integration
+                through successive prototypes: the TLM02e, TLM03e, TLM04e, and TLM05e.
               </p>
-              <p>
+              {/* <p>
                 The team&apos;s first motorcycle, the combustion-powered TLM01i, competed in
                 MotoStudent in 2014. TLMoto subsequently moved towards electric mobility,
                 progressively expanding its experience in electrical and electronic systems, battery
                 technology, mechanical design, and vehicle integration. This led to the development
                 of the TLM02e, TLM03e, TLM04e, and TLM05e. Each generation has brought improvements
                 in the design, performance, and integration of the motorcycle&apos;s systems.
-              </p>
+              </p> */}
               <p>
-                The TLM05e, unveiled at Técnico&apos;s Alameda campus in September 2025, is the
-                team&apos;s lightest and simplest prototype to date, designed with engineering
-                reliability at its core. It is capable of reaching speeds of up to 200 km/h.
+                The TLM05e is the team&apos;s lightest prototype to date, designed with engineering
+                reliability at its core. Each generation builds on the knowledge and experience
+                gained from previous prototypes, allowing the team to refine its engineering
+                solutions and improve vehicle performance and reliability.
               </p>
-              <p>
+              {/* <p>
                 The project is a continuing engineering effort in which each new team builds on the
                 knowledge and experience of its predecessors.
-              </p>
+              </p> */}
               <p>
                 <ExternalLink href={HISTORY_URL}>Read more about our history</ExternalLink>
               </p>
@@ -184,31 +198,28 @@ export default function OrganizationPage() {
               <ul className="list-disc pl-6 flex flex-col gap-2">
                 <li>
                   <strong>Engineering design and development:</strong> Designing and refining
-                  motorcycle components and systems to meet performance, safety, and competition
-                  requirements.
+                  motorcycle components to meet performance, safety, and competition requirements.
                 </li>
                 <li>
-                  <strong>Manufacturing and prototyping:</strong> Producing components in-house
-                  whenever feasible, giving students practical experience with advanced
-                  manufacturing processes.
+                  <strong>Manufacturing and prototyping:</strong> Manufacturing custom components
+                  in-house, giving members practical experience with production processes.
                 </li>
                 <li>
-                  <strong>Electric mobility:</strong> Developing and integrating the systems
-                  required for an electric racing motorcycle.
+                  <strong>Electric mobility:</strong> Integrating high-voltage powertrains and
+                  electronic control systems for electric racing.
                 </li>
                 <li>
-                  <strong>Testing and optimization:</strong> Evaluating prototypes on-track and in
-                  lab settings to identify limitations and refine future iterations.
+                  <strong>Testing and optimization:</strong> Evaluating the motorcycle in laboratory
+                  and track conditions to improve performance and reliability.
                 </li>
                 <li>
-                  <strong>Training and workshops:</strong> Regular workshops and training sessions,
-                  some organized with partner companies.
+                  <strong>Training and workshops:</strong> Organizing technical training sessions
+                  and workshops, both internally and in collaboration with industry partners.
                 </li>
                 <li>
-                  <strong>Exhibitions & public engagement:</strong> Presenting our prototypes, team,
-                  and engineering work at major events—such as Web Summit, university tech fairs,
-                  and industry expos—to share knowledge, promote electric mobility, and connect with
-                  the community.
+                  <strong>Exhibitions & public engagement:</strong> Presenting prototypes at
+                  technology events, such as Web Summit, and university fairs to promote engineering
+                  and electric mobility.
                 </li>
               </ul>
               <p>
@@ -227,38 +238,34 @@ export default function OrganizationPage() {
 
             <Section title="Impact">
               <p>
-                TLMoto is a practical learning platform where students combine academic knowledge
-                with real industry experience and teamwork. The project complements their university
-                studies: students develop technical and research skills, learn to work across
-                disciplines, and manage complex projects under real constraints, deadlines, and
-                performance goals. Along the way, they build soft skills—such as communication,
-                leadership, and problem-solving—that are essential for any professional career.
+                TLMoto complements university education by giving students practical experience in
+                managing complex engineering projects under real-world constraints, developing
+                technical, communication, and teamwork skills that prepare them for their future
+                careers.
               </p>
               <p>
                 Participation in MotoStudent allows the team to measure its work against university
-                teams from around the world. In MotoStudent 2025, the TLM05e finished 20th overall,
-                a result that reflects the team’s continued technical growth. Before that, the
-                TLM02e had already marked a milestone as the first electric motorcycle built by
-                students in Portugal.
+                teams worldwide. The TLM02e marked a milestone as the first electric motorcycle
+                built by university students in Portugal, while the TLM05e achieved 20th place
+                overall at MotoStudent 2025. These achievements bring recognition to Técnico and
+                Portugal and inspire future generations.
               </p>
               <p>
-                Results like these bring recognition to Técnico and to Portugal, inspiring new
-                generations. TLMoto includes members from outside engineering and encourages
-                students from any field to take part: a chance to explore their area of study, gain
-                hands-on experience, and achieve meaningful results, both personally and
-                academically.
+                TLMoto welcomes students from different academic backgrounds, allowing them to apply
+                their knowledge, gain hands-on experience, and contribute to meaningful results
+                beyond their fields of study.
               </p>
               <p>
-                The project&apos;s impact also extends beyond engineering. Since the TLM05e, each
-                prototype has carried a social cause. The TLM05e joined Pink October (Outubro Rosa),
-                a global movement raising awareness in the fight against breast cancer, as a way to
-                reinforce the team’s social commitment and give back to society the support received
-                from sponsors and the community.
+                The project&apos;s impact also extends to social causes. The TLM05e was associated
+                with Pink October (Outubro Rosa), raising awareness of breast cancer and promoting
+                prevention and early diagnosis. Through this initiative, TLMoto reinforced its
+                social commitment and sought to give back to the community that supports the
+                project.
               </p>
               <p>
-                Ultimately, TLMoto&apos;s goal is not only to train highly skilled engineers,
-                managers, and leaders, but also to help shape conscious professionals who actively
-                contribute to positive social change.
+                Ultimately, TLMoto aims to develop skilled engineers, managers, and leaders who
+                combine technical expertise with social awareness and a commitment to positive
+                change.
               </p>
             </Section>
 

@@ -27,7 +27,7 @@ const normalTextSize = "text-[4vw] md:text-[2vw] lg:text-[1.5vw] 2xl:text-[1.2vw
 export default function JoinUs() {
   const [email, setEmail] = useState("");
   const t = TEXTS;
-  const closed = false; // change this to false when recruitment is open
+  const closed = true; // change this to false when recruitment is open
 
   async function handleSubscribe() {
     if (!email) return;

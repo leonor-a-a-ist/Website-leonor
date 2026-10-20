@@ -47,13 +47,29 @@ export default function MyFooter() {
       className="absolute bottom-0 left-0 w-full text-white py-[2vh] px-[2vw] z-30"
       aria-label="Site Footer"
     >
-      <div className="flex flex-col justify-between items-center gap-[0.5vh] md:flex-row">
+      <div className="flex flex-col justify-between items-center gap-[2vh] md:gap-[0.5vh] md:flex-row">
         {/* Texto da esquerda */}
         <div className="text-center md:text-left">
           <p className="tracking-widest font-semibold uppercase text-[5vw] sm:text-[3vw] md:text-[1.7vw] lg:text-[1.5vw]">
             RACING TOWARDS THE FUTURE
           </p>
+          <Link
+            href="/domainVerification/"
+            className="inline-block text-[4vw] md:text-[2vw] lg:text-[1.5vw] 2xl:text-[1.2vw] text-white/70 transition-colors duration-200 hover:text-white"
+          >
+            Organization Information
+          </Link>
         </div>
+
+        {/* <div className="mt-[1vh] mb-[1vh] text-center">
+          <Link
+            href="/domainVerification/"
+            className="text-[4vw] sm:text-[2.5vw] md:text-[1.5vw] lg:text-[1.2vw] text-white/70 transition-colors duration-200 hover:text-white"
+          >
+            Organization Information
+          </Link>
+        </div> */}
+
         {/* Icons à direita */}
         <div className="flex justify-center gap-[3vw] md:gap-[1.5vw] md:justify-end md:items-center">
           {SOCIALS.map(({ href, Icon, label, hover }) => (
