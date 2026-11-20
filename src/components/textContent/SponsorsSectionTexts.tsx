@@ -195,9 +195,19 @@ export const sponsorInformation = {
       logo: "/images/sponsors/copper/hexagon.webp",
     },
     {
+      name: "Hidraulicentro",
+      link: "https://www.hidraulicentro.pt/",
+      logo: "/images/sponsors/copper/hidraulicentro_logo.webp",
+    },
+    {
       name: "Imagine Virtual",
       link: "https://www.imaginevirtual.com",
       logo: "/images/sponsors/copper/imagine_virtual.webp",
+    },
+    {
+      name: "iStartLab",
+      link: "https://istartlab.tecnico.ulisboa.pt/",
+      logo: "/images/sponsors/copper/iStartLab_logo.webp",
     },
     {
       name: "Lacovale",
@@ -235,9 +245,19 @@ export const sponsorInformation = {
       logo: "/images/sponsors/copper/silicon_gate.webp",
     },
     {
+      name: "Traco Power",
+      link: "https://www.tracopower.com/int",
+      logo: "/images/sponsors/copper/tracoPower_logo.webp",
+    },
+    {
       name: "VI-grade",
       link: "https://www.vi-grade.com/",
       logo: "/images/sponsors/copper/vigrade.webp",
+    },
+    {
+      name: "WD-40",
+      link: "https://wd40.pt/",
+      logo: "/images/sponsors/copper/wd40_logo.webp",
     },
   ],
   partners: [

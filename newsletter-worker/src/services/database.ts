@@ -98,3 +98,21 @@ export async function getSubscriptions(env: Bindings) {
 export async function incrementNotificationCount(env: Bindings, email: string) {
 	return env.DB.prepare(`UPDATE recruitment_subscribers SET notification_count = notification_count + 1 WHERE email = ?`).bind(email).run();
 }
+
+export async function updateRecruitmentConfig(
+	env: Bindings,
+	data: {
+		is_open: boolean;
+		start_date: string | null;
+		end_date: string | null;
+		application_url: string | null;
+	},
+) {
+	return env.DB.prepare(`UPDATE recruitment_config SET is_open = ?, start_date = ?, end_date = ?, application_url = ?`)
+		.bind(data.is_open, data.start_date, data.end_date, data.application_url)
+		.run();
+}
+
+export async function getRecruitmentConfig(env: Bindings) {
+	return env.DB.prepare(`SELECT * FROM recruitment_config`).all();
+}

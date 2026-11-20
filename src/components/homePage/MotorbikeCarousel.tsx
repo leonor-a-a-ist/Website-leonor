@@ -27,7 +27,7 @@ const motorbikesData: MotorbikeData[] = [
     description:
       "Our first prototype, a combustion-powered racing motorcycle that marked the beginning of our journey in competitive motorsports.",
     image: "/images/garage/01.webp",
-    specs: { power: "39 HP", weight: "100 kg", topSpeed: "192 km/h" },
+    specs: { power: "39 hp", weight: "100 kg", topSpeed: "192 km/h" },
   },
   {
     id: 2,
@@ -57,7 +57,7 @@ const motorbikesData: MotorbikeData[] = [
     description:
       "The TLM04e marked a new era at TLMoto with the implementation of the first Battery Pack entirely developed by the team itself.",
     image: "/images/garage/04.webp",
-    specs: { power: "57 kW", weight: "160 kg", topSpeed: "204 km/h" },
+    specs: { power: "48 kW", weight: "160 kg", topSpeed: "204 km/h" },
   },
   {
     id: 5,

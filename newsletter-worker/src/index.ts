@@ -6,7 +6,7 @@
 
 import { Hono } from 'hono';
 import { cors } from 'hono/cors';
-import { hasValidName, parseFileName, getMonthName, isValidEmail } from './utils';
+import { hasValidName, parseFileName, getMonthName, isValidEmail, isValidDate, hasValidDateRange, isValidHttpsUrl } from './utils';
 import { adminRoutes } from './admin/admin';
 import * as storage from './services/storage';
 import * as database from './services/database';
@@ -216,6 +216,7 @@ app.patch('/visibility/:filename', async (c) => {
 
 /* ######################### JOIN US ######################### */
 
+/* Subscribe to recruitment */
 app.post('/subscribe-recruitment', async (c) => {
 	let body: { email?: unknown };
 
@@ -251,6 +252,7 @@ app.post('/subscribe-recruitment', async (c) => {
 });
 
 /* to do: verificar */
+/* List all subscriptions */
 app.get('/all-subscriptions', async (c) => {
 	try {
 		const result = (await database.getSubscriptions(c.env)) as any;
@@ -262,6 +264,7 @@ app.get('/all-subscriptions', async (c) => {
 });
 
 /* TO DO: verificar */
+/* Increment notification count for a specific email */
 app.patch('/increment-notification/:email', async (c) => {
 	const email = c.req.param('email');
 
@@ -282,6 +285,163 @@ app.patch('/increment-notification/:email', async (c) => {
 		return c.json({ success: true, email }, 200);
 	} catch (error) {
 		console.error('Error incrementing notification count:', error);
+		return c.json({ error: 'Internal server error.' }, 500);
+	}
+});
+
+/* Clear email notification count - when an already subscribed email is inserted again in the website */
+/* Remove email from subscriptions when count reaches a certain threshold */
+
+/**
+ * Admin endpoint: replaces the entire recruitment configuration.
+ *
+ * When opening recruitment, all fields are required.
+ * When closing recruitment, dates and application URL are cleared.
+ */
+app.put('/update-recruitment-config', async (c) => {
+	let body: {
+		is_open?: unknown;
+		start_date?: unknown;
+		end_date?: unknown;
+		application_url?: unknown;
+	};
+
+	try {
+		body = await c.req.json();
+	} catch {
+		return c.json({ error: 'Malformed JSON request.' }, 400);
+	}
+
+	const { is_open, start_date, end_date, application_url } = body;
+
+	if (typeof is_open !== 'boolean') {
+		return c.json({ error: '"is_open" must be a boolean.' }, 400);
+	}
+
+	// Closing recruitment clears the previous opening's details.
+	if (!is_open) {
+		try {
+			await database.updateRecruitmentConfig(c.env, {
+				is_open: false,
+				start_date: null,
+				end_date: null,
+				application_url: null,
+			});
+
+			return c.json({
+				success: true,
+				config: {
+					is_open: false,
+					start_date: null,
+					end_date: null,
+					application_url: null,
+				},
+			});
+		} catch (error) {
+			console.error('Error closing recruitment:', error);
+
+			return c.json(
+				{
+					error: 'Could not update recruitment configuration.',
+				},
+				500,
+			);
+		}
+	}
+
+	// Opening recruitment requires all configuration fields.
+	if (typeof start_date !== 'string' || typeof end_date !== 'string' || typeof application_url !== 'string') {
+		return c.json(
+			{
+				error: 'Opening recruitment requires start_date, end_date and application_url.',
+			},
+			400,
+		);
+	}
+
+	// Validate dates and date range.
+	if (!isValidDate(start_date) || !isValidDate(end_date)) {
+		return c.json(
+			{
+				error: 'Dates must be valid and use YYYY-MM-DD format.',
+			},
+			400,
+		);
+	}
+
+	if (!hasValidDateRange(start_date, end_date)) {
+		return c.json(
+			{
+				error: 'end_date cannot be earlier than start_date.',
+			},
+			400,
+		);
+	}
+
+	// Validate application URL.
+	if (!isValidHttpsUrl(application_url)) {
+		return c.json(
+			{
+				error: 'application_url must be a valid HTTPS URL.',
+			},
+			400,
+		);
+	}
+
+	const parsedUrl = new URL(application_url);
+
+	try {
+		await database.updateRecruitmentConfig(c.env, {
+			is_open: true,
+			start_date,
+			end_date,
+			application_url: parsedUrl.toString(),
+		});
+
+		return c.json({
+			success: true,
+			config: {
+				is_open: true,
+				start_date,
+				end_date,
+				application_url: parsedUrl.toString(),
+			},
+		});
+	} catch (error) {
+		console.error('Error opening recruitment:', error);
+
+		return c.json(
+			{
+				error: 'Could not update recruitment configuration.',
+			},
+			500,
+		);
+	}
+});
+
+/**
+ * Public endpoint: retrieves the current recruitment configuration.
+ */
+app.get('/recruitment-config', async (c) => {
+	try {
+		const config = await database.getRecruitmentConfig(c.env);
+
+		if (!config) {
+			return c.json({ error: 'Recruitment configuration not found.' }, 500);
+		}
+
+		// Prevent browsers and intermediary caches from serving stale data.
+		c.header('Cache-Control', 'no-store');
+
+		return c.json({
+			is_open: config.is_open === 1,
+			start_date: config.start_date,
+			end_date: config.end_date,
+			application_url: config.application_url,
+		});
+	} catch (error) {
+		console.error('Error fetching recruitment config:', error);
+
 		return c.json({ error: 'Internal server error.' }, 500);
 	}
 });

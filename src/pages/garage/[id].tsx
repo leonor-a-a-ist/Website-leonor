@@ -15,7 +15,6 @@ type GarageDetailPageProps = {
 };
 
 export default function GarageDetailPage({ card }: GarageDetailPageProps) {
-  //const [bgIndex, setBgIndex] = useState(0);
   const bgIndex = 0;
   const [isMobile, setIsMobile] = useState(false);
   const navRef = useRef<HTMLDivElement>(null);
@@ -50,7 +49,7 @@ export default function GarageDetailPage({ card }: GarageDetailPageProps) {
         title={`${card.title}`}
         description={`Get to know the prototype ${card.title}, its specifications, performance stats, and the story behind its development in TLMOTO's garage.`}
       />
-      <div className="relative h-[100dvh] w-screen overflow-hidden bg-black">
+      <div className="relative h-[100vh] w-screen overflow-hidden bg-black">
         <div className="absolute inset-0 z-0 pointer-events-none">
           <AnimatePresence mode="wait">
             {isMobile ? (
@@ -81,7 +80,8 @@ export default function GarageDetailPage({ card }: GarageDetailPageProps) {
         </div>
 
         <div className="relative z-10 w-full h-full flex flex-col justify-end">
-          <div className="flex flex-col gap-8 lg:max-w-[60vw] md:gap-6 mb-[9vh] lg:mb-[7vh] ml-[5vw] mr-[5vw] lg:mr-0">
+          {/* Menu de stats e mudança de protótipos */}
+          <div className="flex flex-col w-full max-w-[90vw] md:max-w-[80vw] lg:max-w-[70vw] xl:max-w-[50vw] ml-[5vw] mr-[5vw] mb-[15vh] md:mb-[13vh] xl:mb-[12vh]">
             {/* menu para mudar de prototipo */}
             <div className="flex flex-row items-center w-full md:gap-[1vw] overflow-hidden">
               <Link

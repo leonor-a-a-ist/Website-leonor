@@ -36,3 +36,44 @@ export const isValidEmail = (email: string) => {
 	const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 	return emailRegex.test(email);
 };
+
+/**
+ * Checks whether a value is a valid calendar date in YYYY-MM-DD format.
+ */
+export const isValidDate = (value: unknown): value is string => {
+	if (typeof value !== 'string') {
+		return false;
+	}
+
+	if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) {
+		return false;
+	}
+
+	const date = new Date(`${value}T00:00:00.000Z`);
+
+	return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value;
+};
+
+/**
+ * Checks whether the end date is on or after the start date.
+ */
+export const hasValidDateRange = (startDate: string, endDate: string): boolean => {
+	return endDate >= startDate;
+};
+
+/**
+ * Checks whether a URL is valid and uses HTTPS.
+ */
+export const isValidHttpsUrl = (value: unknown): value is string => {
+	if (typeof value !== 'string') {
+		return false;
+	}
+
+	try {
+		const url = new URL(value);
+
+		return url.protocol === 'https:';
+	} catch {
+		return false;
+	}
+};

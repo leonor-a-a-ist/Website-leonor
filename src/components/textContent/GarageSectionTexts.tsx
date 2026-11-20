@@ -12,9 +12,9 @@ const cardData = [
     detailsLink: "/garage/m01",
     video: "/videos/garage/details/desktop/m01.mp4",
     stats: [
-      { name: "Max Power", value: 39, max: 80, unit: "cv" },
+      { name: "Max Power", value: 39, max: 80, unit: "hp" },
       { name: "Speed", value: 192, max: 220, unit: "km/h" },
-      { name: "Weight", value: 150, max: 250, unit: "kg" },
+      { name: "Weight", value: 100, max: 200, unit: "kg" },
       { name: "Acceleration", value: 4, max: 10, unit: "s" },
       { name: "Torque", value: 24, max: 120, unit: "Nm" },
     ],
@@ -37,7 +37,7 @@ const cardData = [
     stats: [
       { name: "Max Power", value: 39, max: 80, unit: "kW" },
       { name: "Speed", value: 160, max: 220, unit: "km/h" },
-      { name: "Weight", value: 150, max: 250, unit: "kg" },
+      { name: "Weight", value: 152, max: 200, unit: "kg" },
       { name: "Acceleration", value: 5, max: 10, unit: "s" },
       { name: "Torque", value: 60, max: 120, unit: "Nm" },
     ],
@@ -60,7 +60,7 @@ const cardData = [
     stats: [
       { name: "Max Power", value: 36, max: 80, unit: "kW" },
       { name: "Speed", value: 178, max: 220, unit: "km/h" },
-      { name: "Weight", value: 150, max: 250, unit: "kg" },
+      { name: "Weight", value: 150, max: 200, unit: "kg" },
       { name: "Acceleration", value: 4.2, max: 10, unit: "s" },
       { name: "Torque", value: 90, max: 120, unit: "Nm" },
     ],
@@ -73,42 +73,33 @@ const cardData = [
     id: "m04",
     imageSrc: "/images/garage/04.webp",
     title: "TLM04E",
-    description: `The TLM04e, conceived between 2019 and 2021, represents the team's evolution in electric motorcycle 
-    engineering. Competing in the 2021 MotoStudent edition, it showcased advancements in design and performance. 
-    Notably, it marked the team's debut at Imola, Italy, in 2022, hosted by Moto Engineering Italy. 
-    This milestone underscores the global recognition of their innovation.`,
+    description: `The TLM04e, conceived between 2021 and 2023, was crucial for the team's evolution in electric motorcycle engineering. Standing out for its innovation, it showcased key advancements in design and performance. Notably, it achieved excellent results in the MS1 phase of the competition, reaching 20th place overall in MS1 and highlighting their technical progress.`,
     detailsLink: "/garage/m04",
     video: "/videos/garage/details/desktop/marlboro/m04_marlboro.mp4",
     stats: [
-      { name: "Max Power", value: 57, max: 80, unit: "kW" },
+      { name: "Max Power", value: 48, max: 80, unit: "kW" },
       { name: "Speed", value: 204, max: 220, unit: "km/h" },
-      { name: "Weight", value: 150, max: 250, unit: "kg" },
+      { name: "Weight", value: 160, max: 200, unit: "kg" },
       { name: "Acceleration", value: 3.6, max: 10, unit: "s" },
       { name: "Torque", value: 120, max: 120, unit: "Nm" },
     ],
-    historyText: `The TLM04e, conceived between 2019 and 2021, represents the team's evolution in electric motorcycle 
-        engineering. Competing in the 2021 MotoStudent edition, it showcased advancements in design and performance. 
-        Notably, it marked the team's debut at Imola, Italy, in 2022, hosted by Moto Engineering Italy. 
-        This milestone underscores the global recognition of their innovation.`,
+    historyText: `The TLM04e, conceived between 2021 and 2023, was crucial for the team's evolution in electric motorcycle engineering. Standing out for its innovation, it showcased key advancements in design and performance. Notably, it achieved excellent results in the MS1 phase of the competition, reaching 20th place overall in MS1 and highlighting their technical progress.`,
   },
   {
     id: "m05",
     imageSrc: "/images/garage/05.webp",
     title: "TLM05E",
-    description: `The TLM05e is the latest evolution in our electric motorcycle series, developed between 2022 and 2024.`,
+    description: `The TLM05e is the latest evolution in our electric motorcycle series, developed between 2022 and 2024. It stood out for its remarkable results, consolidating the team's experience and maturity to achieve 20th place worldwide in the electric category, the best result ever reached by a Portuguese team.`,
     detailsLink: "/garage/m05",
     video: "/videos/garage/details/desktop/m05_default.mp4",
     stats: [
-      { name: "Max Power", value: 54, max: 80, unit: "hp" },
+      { name: "Max Power", value: 40, max: 80, unit: "kW" },
       { name: "Speed", value: 201, max: 220, unit: "km/h" },
-      { name: "Weight", value: 150, max: 250, unit: "kg" },
+      { name: "Weight", value: 150, max: 200, unit: "kg" },
       { name: "Acceleration", value: 3.2, max: 10, unit: "s" },
       { name: "Torque", value: 100, max: 120, unit: "Nm" },
     ],
-    historyText: `The TLM05e is the latest evolution in our electric motorcycle series, developed between 2022 and 2024. 
-          Building on the successes of its predecessors, this model incorporates cutting-edge technology and design enhancements. 
-          It competed in the 2024 MotoStudent edition, showcasing significant improvements in power, speed, and efficiency. 
-          The TLM05e represents our commitment to innovation and excellence in electric motorcycle engineering.`,
+    historyText: `The TLM05e is the latest evolution in our electric motorcycle series, developed between 2022 and 2024. It stood out for its remarkable results, consolidating the team's experience and maturity to achieve 20th place worldwide in the electric category, the best result ever reached by a Portuguese team.`,
   },
 ];
 

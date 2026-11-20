@@ -6,6 +6,7 @@ const ORG = {
   name: "Associação TLMoto",
   nif: "514743018",
   cae: "94995",
+  ac: "0440-8253-1573",
   address: "Avenida Rovisco Pais, 1 1049-001\nLisboa, Portugal",
   country: "Portugal",
   contact: "218 419 556",
@@ -36,8 +37,9 @@ function ExternalLink({ href, children }: { href: string; children: ReactNode })
 
 const orgDetails: { label: string; value: ReactNode }[] = [
   { label: "Organization name", value: ORG.name },
-  { label: "Charity ID (NIF)", value: ORG.nif },
+  { label: "NIF", value: ORG.nif },
   { label: "Economic Activity Code", value: ORG.cae },
+  { label: "Access Code", value: ORG.ac },
   {
     label: "Registered address",
     value: <span className="whitespace-pre-line">{ORG.address}</span>,
@@ -124,24 +126,12 @@ export default function OrganizationPage() {
                 developing its expertise in battery technology, electronics, and vehicle integration
                 through successive prototypes: the TLM02e, TLM03e, TLM04e, and TLM05e.
               </p>
-              {/* <p>
-                The team&apos;s first motorcycle, the combustion-powered TLM01i, competed in
-                MotoStudent in 2014. TLMoto subsequently moved towards electric mobility,
-                progressively expanding its experience in electrical and electronic systems, battery
-                technology, mechanical design, and vehicle integration. This led to the development
-                of the TLM02e, TLM03e, TLM04e, and TLM05e. Each generation has brought improvements
-                in the design, performance, and integration of the motorcycle&apos;s systems.
-              </p> */}
               <p>
                 The TLM05e is the team&apos;s lightest prototype to date, designed with engineering
                 reliability at its core. Each generation builds on the knowledge and experience
                 gained from previous prototypes, allowing the team to refine its engineering
                 solutions and improve vehicle performance and reliability.
               </p>
-              {/* <p>
-                The project is a continuing engineering effort in which each new team builds on the
-                knowledge and experience of its predecessors.
-              </p> */}
               <p>
                 <ExternalLink href={HISTORY_URL}>Read more about our history</ExternalLink>
               </p>
