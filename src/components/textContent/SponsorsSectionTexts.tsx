@@ -111,7 +111,11 @@ export const sponsorInformation = {
       link: "https://althima.com/#home",
       logo: "/images/sponsors/bronze/althima.webp",
     },
-
+    {
+      name: "Bollhoff Espanha",
+      link: "https://www.boellhoff.com/es-es/",
+      logo: "/images/sponsors/bronze/bollhoff_logo.webp",
+    },
     {
       name: "Cadflow",
       link: "https://www.cadflow.pt/",
@@ -148,6 +152,11 @@ export const sponsorInformation = {
       logo: "/images/sponsors/bronze/ifm.webp",
     },
     {
+      name: "MX machining",
+      link: "https://www.mxcnc.com/",
+      logo: "/images/sponsors/bronze/mx_logo.webp",
+    },
+    {
       name: "RMC",
       link: "https://www.rmc.com.pt",
       logo: "/images/sponsors/bronze/rmc.webp",
@@ -156,6 +165,11 @@ export const sponsorInformation = {
       name: "WavEC",
       link: "https://www.wavec.org/",
       logo: "/images/sponsors/bronze/wavec.webp",
+    },
+    {
+      name: "Xsens",
+      link: "https://www.xsens.com/",
+      logo: "/images/sponsors/bronze/xsens_logo.webp",
     },
   ],
   copper: [
@@ -250,6 +264,11 @@ export const sponsorInformation = {
       logo: "/images/sponsors/copper/tracoPower_logo.webp",
     },
     {
+      name: "Toco & César",
+      link: "https://www.tocoecesar.com/",
+      logo: "/images/sponsors/copper/toco_cesar_logo.webp",
+    },
+    {
       name: "VI-grade",
       link: "https://www.vi-grade.com/",
       logo: "/images/sponsors/copper/vigrade.webp",
@@ -262,9 +281,29 @@ export const sponsorInformation = {
   ],
   partners: [
     {
+      name: "3D-iso",
+      link: "https://3d-iso.pt/en/",
+      logo: "/images/sponsors/partners/3d_iso_logo.webp",
+    },
+    {
+      name: "ACMOS",
+      link: "https://www.acmos.com/en/home",
+      logo: "/images/sponsors/partners/acmos_logo.webp",
+    },
+    {
       name: "AEIST",
       link: "https://aeist.pt/",
       logo: "/images/sponsors/partners/aeist.webp",
+    },
+    {
+      name: "Bucelcentro",
+      link: "https://www.bucelcentro.com/",
+      logo: "/images/sponsors/partners/bucelcentro_logo.webp",
+    },
+    {
+      name: "CYR",
+      link: "https://cyr.pt/pt",
+      logo: "/images/sponsors/partners/cyr_logo.webp",
     },
     {
       name: "DSV",
@@ -282,9 +321,24 @@ export const sponsorInformation = {
       logo: "/images/sponsors/partners/fan3d.webp",
     },
     {
+      name: "Geocam",
+      link: "https://geocam.pt/",
+      logo: "/images/sponsors/partners/geocam_logo.webp",
+    },
+    {
       name: "JBC Soldering",
       link: "https://www.jbctools.com/",
       logo: "/images/sponsors/partners/jbc.webp",
+    },
+    {
+      name: "JMJ",
+      link: "https://www.jmj.pt/",
+      logo: "/images/sponsors/partners/jmj_logo.webp",
+    },
+    {
+      name: "Rapid Harness",
+      link: "https://rapidharness.com/",
+      logo: "/images/sponsors/partners/rapidHarness.webp",
     },
     {
       name: "RC Racing",
@@ -295,6 +349,16 @@ export const sponsorInformation = {
       name: "S4Metro",
       link: "https://solutions4metrology.com/",
       logo: "/images/sponsors/partners/s4metrology.webp",
+    },
+    {
+      name: "Sika",
+      link: "https://prt.sika.com/",
+      logo: "/images/sponsors/partners/sika_logo.webp",
+    },
+    {
+      name: "Valmiera Glass",
+      link: "https://www.valmiera-glass.com/",
+      logo: "/images/sponsors/partners/valmiera_glass_logo.webp",
     },
   ],
 };

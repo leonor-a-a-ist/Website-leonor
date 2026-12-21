@@ -33,7 +33,7 @@ export default function Contacts() {
               </p>
               <p>Avenida Rovisco Pais, 1 1049-001</p>
               <p>Lisboa, Portugal</p>
-              <p className="break-all max-md:break-words">Email: info@tlmoto.tecnico.ulisboa.pt</p>
+              <p className="break-all max-md:break-words">Email: info@tlmoto.pt</p>
               <p>Phone: +351 218 419 556</p>
               <p>Martim Carneiro, Team Leader : +351 934 112 711</p>
             </div>
