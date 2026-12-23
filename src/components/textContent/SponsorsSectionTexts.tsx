@@ -152,9 +152,9 @@ export const sponsorInformation = {
       logo: "/images/sponsors/bronze/ifm.webp",
     },
     {
-      name: "MX machining",
+      name: "MX CNC machining",
       link: "https://www.mxcnc.com/",
-      logo: "/images/sponsors/bronze/mx_logo.webp",
+      logo: "/images/sponsors/bronze/mx_cnc_machining_logo.webp",
     },
     {
       name: "RMC",
