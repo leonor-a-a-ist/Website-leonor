@@ -72,18 +72,23 @@ export const sponsorInformation = {
     {
       name: "MCG",
       link: "https://www.mcg.pt/",
-      logo: "/images/sponsors/gold/mcg.webp",
+      logo: "/images/sponsors/silver/mcg.webp",
     },
     {
       name: "TAP Engineering",
       link: "https://www.flytap.com/pt-pt/",
-      logo: "/images/sponsors/gold/tap.webp",
+      logo: "/images/sponsors/silver/tap.webp",
     },
     {
+      name: "tk accelis",
+      link: "https://www.tkaccelis.com/",
+      logo: "/images/sponsors/silver/tk_accelis_logo.webp",
+    },
+    /* {
       name: "Thyssenkrupp",
       link: "https://www.thyssenkrupp.com/en/home",
       logo: "/images/sponsors/silver/thyssenkrupp.webp",
-    },
+    }, */
   ],
   bronze: [
     {
@@ -127,6 +132,11 @@ export const sponsorInformation = {
       logo: "/images/sponsors/bronze/cadnea.webp",
     },
     {
+      name: "Centimfe",
+      link: "https://www.centimfe.com/",
+      logo: "/images/sponsors/bronze/centimfe_logo.webp",
+    },
+    {
       name: "Coficab",
       link: "https://www.coficab.com",
       logo: "/images/sponsors/bronze/coficab.webp",
@@ -147,14 +157,24 @@ export const sponsorInformation = {
       logo: "/images/sponsors/bronze/ecocompositos.webp",
     },
     {
+      name: "Graphite Technologies",
+      link: "https://graphite-technologies.com/pt/",
+      logo: "/images/sponsors/bronze/graphiteTechnologies.webp",
+    },
+    {
       name: "ifm",
       link: "https://www.ifm.com/pt/pt",
       logo: "/images/sponsors/bronze/ifm.webp",
     },
     {
-      name: "MX CNC machining",
-      link: "https://www.mxcnc.com/",
-      logo: "/images/sponsors/bronze/mx_cnc_machining_logo.webp",
+      name: "leomável moldes",
+      link: "https://leomavel.pt/",
+      logo: "/images/sponsors/bronze/leomavel_moldes_logo.webp",
+    },
+    {
+      name: "Necumer",
+      link: "https://www.necumer.de/",
+      logo: "/images/sponsors/bronze/necumer_logo.webp",
     },
     {
       name: "RMC",
@@ -165,6 +185,11 @@ export const sponsorInformation = {
       name: "WavEC",
       link: "https://www.wavec.org/",
       logo: "/images/sponsors/bronze/wavec.webp",
+    },
+    {
+      name: "XIAMEN MX machining",
+      link: "https://www.mxcnc.com/",
+      logo: "/images/sponsors/bronze/mx_cnc_machining_logo.webp",
     },
     {
       name: "Xsens",
@@ -199,11 +224,6 @@ export const sponsorInformation = {
       logo: "/images/sponsors/copper/filkemp.webp",
     },
     {
-      name: "Graphite Technologies",
-      link: "https://graphite-technologies.com/pt/",
-      logo: "/images/sponsors/copper/graphiteTechnologies.webp",
-    },
-    {
       name: "Hexagon",
       link: "https://hexagon.com/pt",
       logo: "/images/sponsors/copper/hexagon.webp",
@@ -234,11 +254,6 @@ export const sponsorInformation = {
       logo: "/images/sponsors/copper/mersen_logo.webp",
     },
     {
-      name: "Necumer",
-      link: "https://www.necumer.de/",
-      logo: "/images/sponsors/copper/necumer_logo.webp",
-    },
-    {
       name: "NG Brakes",
       link: "https://ngbrakes.com/en",
       logo: "/images/sponsors/partners/ng_brakes.webp",
@@ -257,11 +272,6 @@ export const sponsorInformation = {
       name: "Silicon Gate",
       link: "https://www.silicongate.com/",
       logo: "/images/sponsors/copper/silicon_gate.webp",
-    },
-    {
-      name: "Traco Power",
-      link: "https://www.tracopower.com/int",
-      logo: "/images/sponsors/copper/tracoPower_logo.webp",
     },
     {
       name: "Toco & César",
@@ -311,19 +321,14 @@ export const sponsorInformation = {
       logo: "/images/sponsors/partners/dsv_logo.webp",
     },
     {
-      name: "Easy Composites",
-      link: "https://www.easycomposites.eu/",
-      logo: "/images/sponsors/partners/easy_composites_logo.webp",
-    },
-    {
-      name: "Fan 3D",
-      link: "https://www.amfan3d.com/",
-      logo: "/images/sponsors/partners/fan3d.webp",
-    },
-    {
       name: "Geocam",
       link: "https://geocam.pt/",
       logo: "/images/sponsors/partners/geocam_logo.webp",
+    },
+    {
+      name: "ipdj",
+      link: "https://ipdj.gov.pt/",
+      logo: "/images/sponsors/partners/ipdj_logo.webp",
     },
     {
       name: "JBC Soldering",
@@ -354,6 +359,11 @@ export const sponsorInformation = {
       name: "Sika",
       link: "https://prt.sika.com/",
       logo: "/images/sponsors/partners/sika_logo.webp",
+    },
+    {
+      name: "Traco Power",
+      link: "https://www.tracopower.com/int",
+      logo: "/images/sponsors/partners/tracoPower_logo.webp",
     },
     {
       name: "Valmiera Glass",
