@@ -204,6 +204,11 @@ export const sponsorInformation = {
       logo: "/images/sponsors/copper/aisler_logo.webp",
     },
     {
+      name: "carapetosales",
+      link: "https://carapetosales.pt/",
+      logo: "/images/sponsors/copper/carapetosales_logo.webp",
+    },
+    {
       name: "Balbino & Faustino",
       link: "https://www.balbino-faustino.pt/",
       logo: "/images/sponsors/copper/balbinoFaustino.webp",
